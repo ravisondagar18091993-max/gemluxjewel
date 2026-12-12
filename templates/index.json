@@ -259,7 +259,7 @@
           "type": "card",
           "settings": {
             "layout": "tile",
-            "collection": "",
+            "collection": "gifts-under-1000",
             "image": "shopify://shop_images/Under_1000.png",
             "title": "Under $1000",
             "button_label": "Shop Now",
@@ -270,7 +270,7 @@
           "type": "card",
           "settings": {
             "layout": "tile",
-            "collection": "",
+            "collection": "men-s-jewelry",
             "image": "shopify://shop_images/home_small_banner_7_10302025102324.avif",
             "title": "For Him",
             "button_label": "Shop Now",
