@@ -336,11 +336,35 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-WVK2BNC8');</script>
 <!-- End Google Tag Manager -->
+
+
+
+<script>
+  (function () {
+    if (window.Shopify && window.Shopify.designMode) return; // keeps theme editor working
+
+    fetch('/browsing_context_suggestions.json?country[enabled]=true')
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        var country = data.detected_values &&
+                      data.detected_values.country &&
+                      data.detected_values.country.handle;
+
+        if (country === 'IN') {
+          window.stop();
+          document.documentElement.innerHTML =
+            '<body style="font-family:sans-serif;text-align:center;padding:80px 20px">' +
+            '<h1>Not available</h1>' +
+            '<p>This website is not available in your country.</p>' +
+            '</body>';
+        }
+      })
+      .catch(function () {});
+  })();
+</script>
+
+
 </head>
-
-
-
-
 
 
 
