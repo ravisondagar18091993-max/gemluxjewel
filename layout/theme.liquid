@@ -23,10 +23,12 @@
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
+{% assign seo_description = page_description | default: shop.description %}
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
-    {% endif %}
+{% if seo_description != blank %}
+  <meta name="description"
+    content="{{ seo_description | strip_html | strip_newlines | escape }}">
+{% endif %}
 
     {% render 'meta-tags' %}
     {% render 'gemlux-schema' %}
